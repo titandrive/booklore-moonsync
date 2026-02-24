@@ -62,6 +62,7 @@
         "deleteBook": "Brisanje knjig",
         "koreaderSync": "Sinhronizacija KOReader",
         "koboSync": "Sinhronizacija Kobo",
+        "moonreaderSync": "Sinhronizacija Moon Reader",
         "accessOpds": "Dostop do OPDS"
     },
     "toast": {

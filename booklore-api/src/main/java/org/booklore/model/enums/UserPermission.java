@@ -66,6 +66,14 @@ public enum UserPermission {
             UserPermissionsEntity::isPermissionSyncKobo,
             UserPermissionsEntity::setPermissionSyncKobo
     ),
+    CAN_SYNC_MOONREADER(
+            "Sync Moon Reader",
+            BookLoreUser.UserPermissions::isCanSyncMoonReader,
+            BookLoreUser.UserPermissions::setCanSyncMoonReader,
+            UserUpdateRequest.Permissions::isCanSyncMoonReader,
+            UserPermissionsEntity::isPermissionSyncMoonreader,
+            UserPermissionsEntity::setPermissionSyncMoonreader
+    ),
     CAN_EMAIL_BOOK(
             "Email books",
             BookLoreUser.UserPermissions::isCanEmailBook,

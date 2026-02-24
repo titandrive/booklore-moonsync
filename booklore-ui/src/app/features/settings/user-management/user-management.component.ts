@@ -248,6 +248,7 @@ export class UserManagementComponent implements OnInit, OnDestroy {
     let count = 0;
     if (permissions.canSyncKoReader) count++;
     if (permissions.canSyncKobo) count++;
+    if (permissions.canSyncMoonReader) count++;
     if (permissions.canAccessOpds) count++;
     return count;
   }
@@ -324,6 +325,7 @@ export class UserManagementComponent implements OnInit, OnDestroy {
       user.permissions.canEmailBook = true;
       user.permissions.canSyncKoReader = true;
       user.permissions.canSyncKobo = true;
+      user.permissions.canSyncMoonReader = true;
       user.permissions.canAccessOpds = true;
       user.permissions.canAccessBookdrop = true;
       user.permissions.canAccessLibraryStats = true;

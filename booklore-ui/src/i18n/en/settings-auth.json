@@ -92,6 +92,7 @@
     "deleteBook": "Delete Book",
     "koreaderSync": "KOReader Sync",
     "koboSync": "Kobo Sync",
+    "moonreaderSync": "Moon Reader Sync",
     "accessOpds": "Access OPDS"
   },
   "infoPanel": {

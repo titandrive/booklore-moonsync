@@ -35,6 +35,7 @@ public class BookLoreUser {
         private boolean canManageLibrary;
         private boolean canSyncKoReader;
         private boolean canSyncKobo;
+        private boolean canSyncMoonReader;
         private boolean canEmailBook;
         private boolean canDeleteBook;
         private boolean canAccessOpds;

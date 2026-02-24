@@ -26,7 +26,7 @@ public class HardcoverSyncSettingsController {
     @Operation(summary = "Get Hardcover sync settings", description = "Retrieve the current user's Hardcover sync settings.")
     @ApiResponse(responseCode = "200", description = "Settings returned successfully")
     @GetMapping
-    @PreAuthorize("@securityUtil.canSyncKobo() or @securityUtil.canSyncKoReader() or @securityUtil.isAdmin()")
+    @PreAuthorize("@securityUtil.canSyncKobo() or @securityUtil.canSyncKoReader() or @securityUtil.canSyncMoonReader() or @securityUtil.isAdmin()")
     public ResponseEntity<HardcoverSyncSettings> getSettings() {
         HardcoverSyncSettings settings = hardcoverSyncSettingsService.getCurrentUserSettings();
         return ResponseEntity.ok(settings);
@@ -35,7 +35,7 @@ public class HardcoverSyncSettingsController {
     @Operation(summary = "Update Hardcover sync settings", description = "Update the current user's Hardcover sync settings.")
     @ApiResponse(responseCode = "200", description = "Settings updated successfully")
     @PutMapping
-    @PreAuthorize("@securityUtil.canSyncKobo() or @securityUtil.canSyncKoReader() or @securityUtil.isAdmin()")
+    @PreAuthorize("@securityUtil.canSyncKobo() or @securityUtil.canSyncKoReader() or @securityUtil.canSyncMoonReader() or @securityUtil.isAdmin()")
     public ResponseEntity<HardcoverSyncSettings> updateSettings(@RequestBody @Valid HardcoverSyncSettings settings) {
         HardcoverSyncSettings updated = hardcoverSyncSettingsService.updateCurrentUserSettings(settings);
         return ResponseEntity.ok(updated);

@@ -51,6 +51,10 @@ public class UserPermissionsEntity {
     @Builder.Default
     private boolean permissionSyncKoreader = false;
 
+    @Column(name = "permission_sync_moonreader", nullable = false)
+    @Builder.Default
+    private boolean permissionSyncMoonreader = false;
+
     @Column(name = "permission_access_opds", nullable = false)
     @Builder.Default
     private boolean permissionAccessOpds = false;

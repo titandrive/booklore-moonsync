@@ -1,0 +1,121 @@
+<ng-container *transloco="let t; prefix: 'settingsDevice'">
+<p-toast position="top-right"></p-toast>
+
+<div class="main-container">
+  <div class="settings-header">
+    <h2 class="settings-title">
+      <i class="pi pi-moon"></i>
+      {{ t('moonreader.title') }}
+    </h2>
+    <p class="settings-description">
+      {{ t('moonreader.description') }}
+    </p>
+  </div>
+
+  @if (hasPermission) {
+    <div class="settings-content">
+      <div class="preferences-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <i class="pi pi-sync"></i>
+            {{ t('moonreader.syncConfig') }}
+          </h3>
+          <p class="section-description">
+            {{ t('moonreader.syncConfigDesc') }}
+          </p>
+        </div>
+
+        <div class="settings-card">
+          <form #moonreaderForm="ngForm">
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-label-row">
+                  <label class="setting-label">{{ t('moonreader.enableSync') }}</label>
+                  <p-toggle-switch
+                    name="syncEnabled"
+                    [(ngModel)]="syncEnabled"
+                    (ngModelChange)="onToggleEnabled($event)"
+                    inputId="moonreaderSyncEnabled"
+                    [disabled]="!moonReaderPath">
+                  </p-toggle-switch>
+                </div>
+                <p class="setting-description">
+                  {{ t('moonreader.enableSyncDesc') }}
+                </p>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-label-row">
+                  <label class="setting-label">{{ t('moonreader.path') }}</label>
+                  <div class="token-input-group">
+                    <input
+                      pInputText
+                      id="moonReaderPath"
+                      name="moonReaderPath"
+                      [(ngModel)]="moonReaderPath"
+                      [placeholder]="t('moonreader.pathPlaceholder')"
+                      class="token-input"/>
+                    <p-button
+                      icon="pi pi-save"
+                      outlined="true"
+                      severity="success"
+                      size="small"
+                      (onClick)="savePath()"
+                      [disabled]="!moonReaderPath">
+                    </p-button>
+                  </div>
+                </div>
+                <p class="setting-description">
+                  {{ t('moonreader.pathDesc') }}
+                </p>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-label-row">
+                  <label class="setting-label">{{ t('moonreader.syncNow') }}</label>
+                  <p-button
+                    icon="pi pi-refresh"
+                    outlined="true"
+                    severity="info"
+                    [label]="t('moonreader.syncNowButton')"
+                    size="small"
+                    (onClick)="onSyncNow()"
+                    [disabled]="!syncEnabled || syncing"
+                    [loading]="syncing">
+                  </p-button>
+                </div>
+                <p class="setting-description">
+                  {{ t('moonreader.syncNowDesc') }}
+                  @if (lastSyncTime) {
+                    <br>
+                    <span class="last-sync">{{ t('moonreader.lastSync') }}: {{ lastSyncTime | date:'medium' }}</span>
+                  }
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  } @else {
+    <div class="settings-content">
+      <div class="access-denied-card">
+        <i class="pi pi-lock"></i>
+        <div class="access-denied-content">
+          <h3>{{ t('accessRestricted') }}</h3>
+          <p>
+            {{ t('moonreader.accessDenied') }}
+            <br>
+            {{ t('contactAdmin') }}
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+</ng-container>

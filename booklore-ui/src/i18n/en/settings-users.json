@@ -69,6 +69,7 @@
     "bulkLockUnlock": "Bulk Lock/Unlock Metadata",
     "koreaderSync": "KOReader Sync",
     "koboSync": "Kobo Sync",
+    "moonreaderSync": "Moon Reader Sync",
     "opdsFeedAccess": "OPDS Feed Access",
     "bulkResetBooklore": "Bulk Reset Booklore Read Progress",
     "bulkResetKoreader": "Bulk Reset KoReader Read Progress",

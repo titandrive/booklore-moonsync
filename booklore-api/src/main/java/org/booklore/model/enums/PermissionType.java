@@ -14,6 +14,7 @@ public enum PermissionType {
     DELETE_BOOK("permissionDeleteBook"),
     SYNC_KOREADER("permissionSyncKoreader"),
     SYNC_KOBO("permissionSyncKobo"),
+    SYNC_MOONREADER("permissionSyncMoonReader"),
     ACCESS_OPDS("permissionAccessOpds"),
     MANAGE_METADATA_CONFIG("permissionManageMetadataConfig"),
     ACCESS_BOOKDROP("permissionAccessBookdrop"),

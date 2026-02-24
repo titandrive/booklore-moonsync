@@ -20,6 +20,7 @@ public class UserPermissionUtils {
             case ACCESS_OPDS -> perms.isPermissionAccessOpds();
             case SYNC_KOREADER -> perms.isPermissionSyncKoreader();
             case SYNC_KOBO -> perms.isPermissionSyncKobo();
+            case SYNC_MOONREADER -> perms.isPermissionSyncMoonreader();
             case MANAGE_METADATA_CONFIG -> perms.isPermissionManageMetadataConfig();
             case ACCESS_BOOKDROP -> perms.isPermissionAccessBookdrop();
             case ACCESS_LIBRARY_STATS -> perms.isPermissionAccessLibraryStats();
@@ -44,6 +45,7 @@ public class UserPermissionUtils {
             case ACCESS_OPDS -> perms.isCanAccessOpds();
             case SYNC_KOREADER -> perms.isCanSyncKoReader();
             case SYNC_KOBO -> perms.isCanSyncKobo();
+            case SYNC_MOONREADER -> perms.isCanSyncMoonReader();
             case MANAGE_METADATA_CONFIG -> perms.isCanManageMetadataConfig();
             case ACCESS_BOOKDROP -> perms.isCanAccessBookdrop();
             case ACCESS_LIBRARY_STATS -> perms.isCanAccessLibraryStats();

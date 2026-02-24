@@ -32,6 +32,24 @@ public interface BookRepository extends JpaRepository<BookEntity, Long>, JpaSpec
 
     Optional<BookEntity> findByBookCoverHash(String bookCoverHash);
 
+    @Query("""
+            SELECT DISTINCT b FROM BookEntity b
+            JOIN b.metadata m
+            JOIN m.authors a
+            WHERE LOWER(m.title) = LOWER(:title)
+              AND LOWER(a.name) = LOWER(:author)
+              AND (b.deleted IS NULL OR b.deleted = false)
+            """)
+    List<BookEntity> findByTitleAndAuthor(@Param("title") String title, @Param("author") String author);
+
+    @Query("""
+            SELECT DISTINCT b FROM BookEntity b
+            JOIN b.metadata m
+            WHERE LOWER(m.title) = LOWER(:title)
+              AND (b.deleted IS NULL OR b.deleted = false)
+            """)
+    List<BookEntity> findByTitleIgnoreCase(@Param("title") String title);
+
     @Query("SELECT b.id FROM BookEntity b WHERE b.library.id = :libraryId AND (b.deleted IS NULL OR b.deleted = false)")
     Set<Long> findBookIdsByLibraryId(@Param("libraryId") long libraryId);
 

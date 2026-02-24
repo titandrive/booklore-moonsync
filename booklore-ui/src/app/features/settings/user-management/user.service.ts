@@ -304,6 +304,7 @@ export interface User {
     canManageMetadataConfig: boolean;
     canSyncKoReader: boolean;
     canSyncKobo: boolean;
+    canSyncMoonReader: boolean;
     canAccessOpds: boolean;
     canAccessBookdrop: boolean;
     canAccessLibraryStats: boolean;

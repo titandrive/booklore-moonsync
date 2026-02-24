@@ -370,6 +370,10 @@
                             <label [for]="'kobo-'+user.id">{{ t('perms.koboSync') }}</label>
                           </div>
                           <div class="permission-item">
+                            <p-checkbox [binary]="true" [(ngModel)]="user.permissions.canSyncMoonReader" [disabled]="isPermissionDisabled(user)" inputId="moonreader-{{user.id}}"></p-checkbox>
+                            <label [for]="'moonreader-'+user.id">{{ t('perms.moonreaderSync') }}</label>
+                          </div>
+                          <div class="permission-item">
                             <p-checkbox [binary]="true" [(ngModel)]="user.permissions.canAccessOpds" [disabled]="isPermissionDisabled(user)" inputId="opds-{{user.id}}"></p-checkbox>
                             <label [for]="'opds-'+user.id">{{ t('perms.opdsFeedAccess') }}</label>
                           </div>

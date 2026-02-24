@@ -65,6 +65,11 @@ public class SecurityUtil {
         return user != null && user.getPermissions().isCanSyncKobo();
     }
 
+    public boolean canSyncMoonReader() {
+        var user = getCurrentUser();
+        return user != null && user.getPermissions().isCanSyncMoonReader();
+    }
+
     public boolean canEditMetadata() {
         var user = getCurrentUser();
         return user != null && user.getPermissions().isCanEditMetadata();

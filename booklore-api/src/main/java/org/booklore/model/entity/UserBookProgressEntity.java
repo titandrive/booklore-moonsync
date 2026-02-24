@@ -92,6 +92,12 @@ public class UserBookProgressEntity {
     @Column(name = "koreader_last_sync_time")
     private Instant koreaderLastSyncTime;
 
+    @Column(name = "moonreader_progress_percent")
+    private Float moonreaderProgressPercent;
+
+    @Column(name = "moonreader_last_sync_time")
+    private Instant moonreaderLastSyncTime;
+
     @Column(name = "kobo_progress_received_time")
     private Instant koboProgressReceivedTime;
 

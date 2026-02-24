@@ -258,6 +258,16 @@
               </div>
 
               <div class="permission-item">
+                <p-checkbox formControlName="permissionSyncMoonreader" [binary]="true" inputId="perm-moonreader"></p-checkbox>
+                <label for="perm-moonreader" class="permission-label">
+                  <div class="permission-icon-wrapper">
+                    <i class="pi pi-moon permission-icon"></i>
+                  </div>
+                  <span class="permission-name">{{ t('perms.moonreaderSync') }}</span>
+                </label>
+              </div>
+
+              <div class="permission-item">
                 <p-checkbox formControlName="permissionAccessOpds" [binary]="true" inputId="perm-opds"></p-checkbox>
                 <label for="perm-opds" class="permission-label">
                   <div class="permission-icon-wrapper">

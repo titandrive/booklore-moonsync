@@ -56,6 +56,7 @@ export class AuthenticationSettingsComponent implements OnInit {
     {label: 'Delete Book', value: 'permissionDeleteBook', selected: false, translationKey: 'perms.deleteBook'},
     {label: 'KOReader Sync', value: 'permissionSyncKoreader', selected: false, translationKey: 'perms.koreaderSync'},
     {label: 'Kobo Sync', value: 'permissionSyncKobo', selected: false, translationKey: 'perms.koboSync'},
+    {label: 'Moon Reader Sync', value: 'permissionSyncMoonreader', selected: false, translationKey: 'perms.moonreaderSync'},
     {label: 'Access OPDS', value: 'permissionAccessOpds', selected: false, translationKey: 'perms.accessOpds'}
   ];
 

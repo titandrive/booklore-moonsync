@@ -48,6 +48,7 @@ export class HardcoverSettingsComponent implements OnInit, OnDestroy {
     ).subscribe(userState => {
       const currHasPermission = (userState.user?.permissions.canSyncKoReader
         || userState.user?.permissions.canSyncKobo
+        || userState.user?.permissions.canSyncMoonReader
         || userState.user?.permissions.admin) ?? false;
       this.hasPermission = currHasPermission;
       if (currHasPermission && !prevHasPermission) {

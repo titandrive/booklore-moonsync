@@ -59,6 +59,7 @@ export class CreateUserDialogComponent implements OnInit {
       permissionAccessOpds: [false],
       permissionSyncKoreader: [false],
       permissionSyncKobo: [false],
+      permissionSyncMoonreader: [false],
       permissionManageMetadataConfig: [false],
       permissionAccessBookdrop: [false],
       permissionAccessLibraryStats: [false],

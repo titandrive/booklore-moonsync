@@ -33,6 +33,7 @@ public class UserCreateRequest {
     private boolean permissionAccessOpds;
     private boolean permissionSyncKoreader;
     private boolean permissionSyncKobo;
+    private boolean permissionSyncMoonreader;
     private boolean permissionAdmin;
     private boolean permissionManageMetadataConfig;
     private boolean permissionAccessBookdrop;

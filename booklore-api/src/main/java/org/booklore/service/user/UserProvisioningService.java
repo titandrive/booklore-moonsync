@@ -61,6 +61,7 @@ public class UserProvisioningService {
         perms.setPermissionAccessOpds(true);
         perms.setPermissionSyncKoreader(true);
         perms.setPermissionSyncKobo(true);
+        perms.setPermissionSyncMoonreader(true);
         perms.setPermissionManageMetadataConfig(true);
         perms.setPermissionAccessBookdrop(true);
         perms.setPermissionAccessLibraryStats(true);
@@ -109,6 +110,7 @@ public class UserProvisioningService {
         permissions.setPermissionAccessOpds(request.isPermissionAccessOpds());
         permissions.setPermissionSyncKoreader(request.isPermissionSyncKoreader());
         permissions.setPermissionSyncKobo(request.isPermissionSyncKobo());
+        permissions.setPermissionSyncMoonreader(request.isPermissionSyncMoonreader());
         permissions.setPermissionAdmin(request.isPermissionAdmin());
         permissions.setPermissionManageMetadataConfig(request.isPermissionManageMetadataConfig());
         permissions.setPermissionAccessBookdrop(request.isPermissionAccessBookdrop());
@@ -165,6 +167,7 @@ public class UserProvisioningService {
             perms.setPermissionAccessOpds(defaultPermissions.contains("permissionAccessOpds"));
             perms.setPermissionSyncKoreader(defaultPermissions.contains("permissionSyncKoreader"));
             perms.setPermissionSyncKobo(defaultPermissions.contains("permissionSyncKobo"));
+            perms.setPermissionSyncMoonreader(defaultPermissions.contains("permissionSyncMoonreader"));
             perms.setPermissionManageMetadataConfig(defaultPermissions.contains("permissionManageMetadataConfig"));
             perms.setPermissionAccessBookdrop(defaultPermissions.contains("permissionAccessBookdrop"));
             perms.setPermissionAccessLibraryStats(defaultPermissions.contains("permissionAccessLibraryStats"));
@@ -228,6 +231,7 @@ public class UserProvisioningService {
             permissions.setPermissionAccessOpds(defaultPermissions.contains("permissionAccessOpds"));
             permissions.setPermissionSyncKoreader(defaultPermissions.contains("permissionSyncKoreader"));
             permissions.setPermissionSyncKobo(defaultPermissions.contains("permissionSyncKobo"));
+            permissions.setPermissionSyncMoonreader(defaultPermissions.contains("permissionSyncMoonreader"));
             permissions.setPermissionManageMetadataConfig(defaultPermissions.contains("permissionManageMetadataConfig"));
             permissions.setPermissionAccessBookdrop(defaultPermissions.contains("permissionAccessBookdrop"));
             permissions.setPermissionAccessLibraryStats(defaultPermissions.contains("permissionAccessLibraryStats"));
@@ -246,6 +250,7 @@ public class UserProvisioningService {
             permissions.setPermissionDeleteBook(false);
             permissions.setPermissionSyncKoreader(false);
             permissions.setPermissionSyncKobo(false);
+            permissions.setPermissionSyncMoonreader(false);
             permissions.setPermissionManageMetadataConfig(false);
             permissions.setPermissionAccessBookdrop(false);
             permissions.setPermissionAccessLibraryStats(false);
