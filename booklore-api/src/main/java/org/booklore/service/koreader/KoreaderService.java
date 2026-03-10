@@ -11,6 +11,7 @@ import org.booklore.repository.UserBookFileProgressRepository;
 import org.booklore.repository.UserBookProgressRepository;
 import org.booklore.repository.UserRepository;
 import org.booklore.service.hardcover.HardcoverSyncService;
+import org.booklore.service.moonreader.MoonReaderWritebackService;
 import org.booklore.util.koreader.EpubCfiService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -34,6 +35,7 @@ public class KoreaderService {
     private final UserRepository userRepository;
     private final KoreaderUserRepository koreaderUserRepository;
     private final HardcoverSyncService hardcoverSyncService;
+    private final MoonReaderWritebackService moonReaderWritebackService;
     private final EpubCfiService epubCfiService;
 
     public ResponseEntity<Map<String, String>> authorizeUser() {
@@ -91,6 +93,7 @@ public class KoreaderService {
                 || userProgress.getReadStatus() != previousReadStatus)) {
             Float progressPercent = normalizeProgressPercent(koProgress.getPercentage());
             hardcoverSyncService.syncProgressToHardcover(book.getId(), progressPercent, authDetails.getBookLoreUserId());
+            moonReaderWritebackService.writeProgressToMoonReader(book.getId(), progressPercent, authDetails.getBookLoreUserId());
         }
     }
 

@@ -48,6 +48,42 @@
             <div class="setting-item">
               <div class="setting-info">
                 <div class="setting-label-row">
+                  <label class="setting-label">{{ t('moonreader.twoWaySyncLabel') }}</label>
+                  <p-toggle-switch
+                    name="twoWaySyncEnabled"
+                    [(ngModel)]="twoWaySyncEnabled"
+                    (ngModelChange)="onToggleTwoWaySync($event)"
+                    inputId="moonreaderTwoWaySyncEnabled"
+                    [disabled]="!syncEnabled">
+                  </p-toggle-switch>
+                </div>
+                <p class="setting-description">
+                  {{ t('moonreader.twoWaySyncDesc') }}
+                </p>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-label-row">
+                  <label class="setting-label">{{ t('moonreader.annotationSyncLabel') }}</label>
+                  <p-toggle-switch
+                    name="annotationSyncEnabled"
+                    [(ngModel)]="annotationSyncEnabled"
+                    (ngModelChange)="onToggleAnnotationSync($event)"
+                    inputId="moonreaderAnnotationSyncEnabled"
+                    [disabled]="!syncEnabled">
+                  </p-toggle-switch>
+                </div>
+                <p class="setting-description">
+                  {{ t('moonreader.annotationSyncDesc') }}
+                </p>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-label-row">
                   <label class="setting-label">{{ t('moonreader.path') }}</label>
                   <div class="token-input-group">
                     <input

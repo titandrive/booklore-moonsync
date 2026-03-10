@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.nio.file.*;
+import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -18,15 +19,20 @@ public class MoonReaderMonitoringService {
 
     private final MoonReaderSettingsRepository settingsRepository;
     private final MoonReaderSyncService syncService;
+    private final MoonReaderAnnotationSyncService annotationSyncService;
 
     private final Map<Long, WatcherState> activeWatchers = new ConcurrentHashMap<>();
+    private final Map<String, Instant> recentWrites = new ConcurrentHashMap<>();
+    private static final long WRITE_SKIP_WINDOW_MS = 5000;
 
     public MoonReaderMonitoringService(
             MoonReaderSettingsRepository settingsRepository,
-            MoonReaderSyncService syncService
+            MoonReaderSyncService syncService,
+            MoonReaderAnnotationSyncService annotationSyncService
     ) {
         this.settingsRepository = settingsRepository;
         this.syncService = syncService;
+        this.annotationSyncService = annotationSyncService;
     }
 
     @PostConstruct
@@ -84,6 +90,21 @@ public class MoonReaderMonitoringService {
         }
     }
 
+    public void addRecentWrite(Path filePath) {
+        recentWrites.put(filePath.toAbsolutePath().toString(), Instant.now());
+    }
+
+    private boolean wasRecentlyWrittenByUs(Path filePath) {
+        String key = filePath.toAbsolutePath().toString();
+        Instant writeTime = recentWrites.get(key);
+        if (writeTime == null) return false;
+        boolean recent = Instant.now().toEpochMilli() - writeTime.toEpochMilli() < WRITE_SKIP_WINDOW_MS;
+        if (!recent) {
+            recentWrites.remove(key);
+        }
+        return recent;
+    }
+
     public void restartWatcher(Long userId) {
         settingsRepository.findByBookLoreUserId(userId)
                 .ifPresent(this::startWatcherForUser);
@@ -110,12 +131,15 @@ public class MoonReaderMonitoringService {
                 Path context = (Path) event.context();
                 String fileName = context.toString();
 
-                if (!fileName.endsWith(".po")) {
+                boolean isPoFile = fileName.endsWith(".po");
+                boolean isAnFile = fileName.endsWith(".an");
+
+                if (!isPoFile && !isAnFile) {
                     continue;
                 }
 
                 Path fullPath = state.getCachePath().resolve(context);
-                log.debug("Moon Reader .po file changed: {} ({})", fullPath, kind.name());
+                log.debug("Moon Reader file changed: {} ({})", fullPath, kind.name());
 
                 // Debounce: wait briefly for file write to stabilize
                 try {
@@ -125,10 +149,22 @@ public class MoonReaderMonitoringService {
                     return;
                 }
 
-                try {
-                    syncService.syncFile(fullPath, state.getUserId());
-                } catch (Exception e) {
-                    log.error("Error syncing Moon Reader file {}: {}", fullPath, e.getMessage());
+                if (isPoFile) {
+                    if (wasRecentlyWrittenByUs(fullPath)) {
+                        log.debug("Skipping Moon Reader .po file (recently written by us): {}", fullPath);
+                        continue;
+                    }
+                    try {
+                        syncService.syncFile(fullPath, state.getUserId());
+                    } catch (Exception e) {
+                        log.error("Error syncing Moon Reader progress file {}: {}", fullPath, e.getMessage());
+                    }
+                } else {
+                    try {
+                        annotationSyncService.syncAnnotationFile(fullPath, state.getUserId());
+                    } catch (Exception e) {
+                        log.error("Error syncing Moon Reader annotation file {}: {}", fullPath, e.getMessage());
+                    }
                 }
             }
 

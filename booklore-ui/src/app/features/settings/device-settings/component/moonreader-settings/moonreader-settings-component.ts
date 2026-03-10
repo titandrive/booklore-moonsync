@@ -30,6 +30,8 @@ import {TranslocoDirective, TranslocoService} from '@jsverse/transloco';
 })
 export class MoonReaderSettingsComponent implements OnInit, OnDestroy {
   syncEnabled = false;
+  twoWaySyncEnabled = false;
+  annotationSyncEnabled = false;
   moonReaderPath = '';
   lastSyncTime: string | null = null;
   settingsLoaded = false;
@@ -63,6 +65,8 @@ export class MoonReaderSettingsComponent implements OnInit, OnDestroy {
       next: settings => {
         this.moonReaderPath = settings.moonReaderPath ?? '';
         this.syncEnabled = settings.syncEnabled;
+        this.twoWaySyncEnabled = settings.twoWaySyncEnabled;
+        this.annotationSyncEnabled = settings.annotationSyncEnabled;
         this.lastSyncTime = settings.lastSyncTime;
         this.settingsLoaded = true;
       },
@@ -89,6 +93,50 @@ export class MoonReaderSettingsComponent implements OnInit, OnDestroy {
           detail: enabled
             ? this.t.translate('settingsDevice.moonreader.syncEnabled')
             : this.t.translate('settingsDevice.moonreader.syncDisabled')
+        });
+      },
+      error: () => {
+        this.messageService.add({
+          severity: 'error',
+          summary: this.t.translate('settingsDevice.moonreader.syncUpdateFailed'),
+          detail: this.t.translate('settingsDevice.moonreader.syncUpdateError')
+        });
+      }
+    });
+  }
+
+  onToggleTwoWaySync(enabled: boolean) {
+    this.moonReaderService.toggleTwoWaySync(enabled).subscribe({
+      next: () => {
+        this.twoWaySyncEnabled = enabled;
+        this.messageService.add({
+          severity: 'success',
+          summary: this.t.translate('settingsDevice.moonreader.syncUpdated'),
+          detail: enabled
+            ? this.t.translate('settingsDevice.moonreader.twoWaySyncEnabled')
+            : this.t.translate('settingsDevice.moonreader.twoWaySyncDisabled')
+        });
+      },
+      error: () => {
+        this.messageService.add({
+          severity: 'error',
+          summary: this.t.translate('settingsDevice.moonreader.syncUpdateFailed'),
+          detail: this.t.translate('settingsDevice.moonreader.syncUpdateError')
+        });
+      }
+    });
+  }
+
+  onToggleAnnotationSync(enabled: boolean) {
+    this.moonReaderService.toggleAnnotationSync(enabled).subscribe({
+      next: () => {
+        this.annotationSyncEnabled = enabled;
+        this.messageService.add({
+          severity: 'success',
+          summary: this.t.translate('settingsDevice.moonreader.syncUpdated'),
+          detail: enabled
+            ? this.t.translate('settingsDevice.moonreader.annotationSyncEnabled')
+            : this.t.translate('settingsDevice.moonreader.annotationSyncDisabled')
         });
       },
       error: () => {
@@ -129,7 +177,7 @@ export class MoonReaderSettingsComponent implements OnInit, OnDestroy {
         this.messageService.add({
           severity: 'success',
           summary: this.t.translate('settingsDevice.moonreader.syncComplete'),
-          detail: this.t.translate('settingsDevice.moonreader.syncCompleteDetail', {count: result.synced})
+          detail: this.t.translate('settingsDevice.moonreader.syncCompleteDetail', {count: result.synced, annotations: result.annotations})
         });
       },
       error: () => {

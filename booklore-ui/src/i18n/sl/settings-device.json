@@ -130,7 +130,15 @@
         "pathSaved": "Pot Moon Reader je bila uspešno shranjena.",
         "pathError": "Poti Moon Reader ni bilo mogoče shraniti. Prosimo, poskusite znova.",
         "syncComplete": "Sinhronizacija končana",
-        "syncCompleteDetail": "Sinhroniziranih {{count}} knjig iz Moon Readerja."
+        "syncCompleteDetail": "Sinhroniziranih {{count}} knjig in {{annotations}} označb iz Moon Readerja.",
+        "twoWaySyncLabel": "Dvosmerna sinhronizacija napredka branja",
+        "twoWaySyncDesc": "Ko je omogočeno, se napredek branja iz Booklore spletnega bralnika in drugih integracij zapiše nazaj v Moon Reader .po datoteke.",
+        "twoWaySyncEnabled": "Dvosmerna sinhronizacija Moon Reader je bila omogočena.",
+        "twoWaySyncDisabled": "Dvosmerna sinhronizacija Moon Reader je bila onemogočena.",
+        "annotationSyncLabel": "Sinhronizacija označb in zapiskov",
+        "annotationSyncDesc": "Ko je omogočeno, se označbe in zapiski iz Moon Readerja sinhronizirajo v zvezek Booklore.",
+        "annotationSyncEnabled": "Sinhronizacija označb Moon Reader je bila omogočena.",
+        "annotationSyncDisabled": "Sinhronizacija označb Moon Reader je bila onemogočena."
     },
     "hardcover": {
         "title": "Integracija Hardcover",

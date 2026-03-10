@@ -56,6 +56,20 @@ public class MoonReaderSettingsService {
         }
     }
 
+    public void toggleTwoWaySync(Long userId, boolean enabled) {
+        MoonReaderSettingsEntity settings = getOrCreateSettings(userId);
+        settings.setTwoWaySyncEnabled(enabled);
+        settingsRepository.save(settings);
+        log.info("Moon Reader two-way sync {} for userId={}", enabled ? "enabled" : "disabled", userId);
+    }
+
+    public void toggleAnnotationSync(Long userId, boolean enabled) {
+        MoonReaderSettingsEntity settings = getOrCreateSettings(userId);
+        settings.setAnnotationSyncEnabled(enabled);
+        settingsRepository.save(settings);
+        log.info("Moon Reader annotation sync {} for userId={}", enabled ? "enabled" : "disabled", userId);
+    }
+
     public MoonReaderSettingsEntity getOrCreateSettings(Long userId) {
         return settingsRepository.findByBookLoreUserId(userId)
                 .orElseGet(() -> {

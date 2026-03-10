@@ -140,6 +140,8 @@ public class MoonReaderSyncService {
             fileProgress.setUser(user);
             fileProgress.setBookFile(primaryFile);
             fileProgress.setProgressPercent(progressPercent);
+            fileProgress.setPositionData(null);
+            fileProgress.setPositionHref(null);
             fileProgress.setLastReadTime(Instant.now());
             fileProgressRepository.save(fileProgress);
         } catch (Exception e) {

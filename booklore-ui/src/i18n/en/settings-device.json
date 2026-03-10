@@ -130,7 +130,15 @@
     "pathSaved": "Moon Reader path saved successfully.",
     "pathError": "Failed to save Moon Reader path. Please try again.",
     "syncComplete": "Sync Complete",
-    "syncCompleteDetail": "Synced {{count}} book(s) from Moon Reader."
+    "syncCompleteDetail": "Synced {{count}} book(s) and {{annotations}} annotation(s) from Moon Reader.",
+    "twoWaySyncLabel": "Two-Way Reading Progress Sync",
+    "twoWaySyncDesc": "When enabled, reading progress from Booklore's web reader and other integrations will be written back to Moon Reader .po files, keeping both in sync.",
+    "twoWaySyncEnabled": "Two-way Moon Reader sync enabled.",
+    "twoWaySyncDisabled": "Two-way Moon Reader sync disabled.",
+    "annotationSyncLabel": "Sync Highlights & Annotations",
+    "annotationSyncDesc": "Import highlights, notes, and annotations from Moon Reader into Booklore's Notebook. Parses .an annotation files from the sync directory.",
+    "annotationSyncEnabled": "Moon Reader annotation sync enabled.",
+    "annotationSyncDisabled": "Moon Reader annotation sync disabled."
   },
   "hardcover": {
     "title": "Hardcover Integration",

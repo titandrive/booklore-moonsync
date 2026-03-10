@@ -5,6 +5,8 @@ import {HttpClient} from '@angular/common/http';
 
 export interface MoonReaderSettings {
   syncEnabled: boolean;
+  twoWaySyncEnabled: boolean;
+  annotationSyncEnabled: boolean;
   moonReaderPath: string;
   lastSyncTime: string | null;
 }
@@ -32,7 +34,19 @@ export class MoonReaderService {
     });
   }
 
-  syncNow(): Observable<{ synced: number }> {
-    return this.http.post<{ synced: number }>(`${this.url}/sync-now`, null);
+  toggleTwoWaySync(enabled: boolean): Observable<void> {
+    return this.http.patch<void>(`${this.url}/me/two-way-sync`, null, {
+      params: {enabled: enabled.toString()}
+    });
+  }
+
+  toggleAnnotationSync(enabled: boolean): Observable<void> {
+    return this.http.patch<void>(`${this.url}/me/annotation-sync`, null, {
+      params: {enabled: enabled.toString()}
+    });
+  }
+
+  syncNow(): Observable<{ synced: number; annotations: number }> {
+    return this.http.post<{ synced: number; annotations: number }>(`${this.url}/sync-now`, null);
   }
 }

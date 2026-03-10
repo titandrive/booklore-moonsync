@@ -13,6 +13,8 @@ import java.time.Instant;
 @NoArgsConstructor
 public class MoonReaderSettings {
     private boolean syncEnabled;
+    private boolean twoWaySyncEnabled;
+    private boolean annotationSyncEnabled;
     private String moonReaderPath;
     private Instant lastSyncTime;
 }

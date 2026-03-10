@@ -22,6 +22,14 @@ public class MoonReaderSettingsEntity {
     @Builder.Default
     private boolean syncEnabled = false;
 
+    @Column(name = "two_way_sync_enabled", nullable = false)
+    @Builder.Default
+    private boolean twoWaySyncEnabled = false;
+
+    @Column(name = "annotation_sync_enabled", nullable = false)
+    @Builder.Default
+    private boolean annotationSyncEnabled = false;
+
     @Column(name = "moon_reader_path", length = 1000)
     private String moonReaderPath;
 
