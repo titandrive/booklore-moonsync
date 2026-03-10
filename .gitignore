@@ -6,6 +6,9 @@ build/
 !**/src/test/**/build/
 example-chart/charts/
 
+## Dev compose (contains local paths) ###
+dev.docker-compose.yml
+
 ## MacOS ###
 .DS_Store
 
